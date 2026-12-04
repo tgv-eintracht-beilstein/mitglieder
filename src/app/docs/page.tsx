@@ -84,13 +84,13 @@ export default function DocsIndex() {
 
       {satzung && (
         <Section title="Satzung">
-          <DocRow slug={satzung.slug} title={satzung.title} preface={satzung.preface} downloadHref={`${PDF_BASE}/${satzung.slug}.pdf`} wordHref={`${PDF_BASE}/${satzung.slug}.docx`} />
+          <DocRow slug={satzung.slug} title={satzung.title} preface={satzung.preface} downloadHref={`${PDF_BASE}/${satzung.slug}.pdf`} wordHref={`/dokumente/${satzung.slug}.docx`} />
         </Section>
       )}
 
       <Section title="Ordnungen">
         {ordnungen.map(({ slug, title, preface }) => (
-          <DocRow key={slug} slug={slug} title={title} preface={preface} downloadHref={`${PDF_BASE}/${slug}.pdf`} wordHref={`${PDF_BASE}/${slug}.docx`} />
+          <DocRow key={slug} slug={slug} title={title} preface={preface} downloadHref={`${PDF_BASE}/${slug}.pdf`} wordHref={`/dokumente/${slug}.docx`} />
         ))}
       </Section>
 
