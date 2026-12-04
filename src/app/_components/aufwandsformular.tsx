@@ -12,6 +12,7 @@ import { syncSave, syncLoad, subscribe } from "@/lib/sync";
 import AddressBookModal, { useAddressSelection } from "./address-book-picker";
 import { getSelectedAddresses } from "@/lib/addressBook";
 import { formatIban } from "@/lib/iban";
+import { berechneAuszahlung } from "@/lib/auszahlung";
 const KM_RATE = 0.3;
 const BESCHREIBUNGEN_KEY = "tgv_beschreibungen_v1";
 
@@ -1074,7 +1075,7 @@ export default function Aufwandsformular({ config }: { config: AufwandsformularC
     if (!hydrated) return;
     const a = state.rows.reduce((sum, r) => sum + calcRow(r), 0);
     const s = parseFloat(state.aufwandsspende) || 0;
-    if (Math.max(0, a - s) === 0 && s > 0) {
+    if (berechneAuszahlung(a, s).vollSpende) {
       if (state.zahlungBar || state.zahlungUeberweisung) {
         setState(prev => ({ ...prev, zahlungBar: false, zahlungUeberweisung: false }));
       }
@@ -1179,13 +1180,14 @@ export default function Aufwandsformular({ config }: { config: AufwandsformularC
     }
   }
 
-  const aufwand = state.rows.reduce((sum, r) => sum + calcRow(r), 0);
+  const aufwandRoh = state.rows.reduce((sum, r) => sum + calcRow(r), 0);
+  const spendeEingabe = parseFloat(state.aufwandsspende) || 0;
+  // Auf Cent gerundet: sonst bleibt bei voller Spende ein Gleitkomma-Rest > 0 und
+  // das Formular verlangt Bar/Bank, obwohl 0,00 € ausgezahlt werden.
+  const { aufwand, spende: spendeEffektiv, auszahlbetrag, spendeGekuerzt, vollSpende } = berechneAuszahlung(aufwandRoh, spendeEingabe);
+  const spende = spendeEingabe;
   const maxAufwand = getMaxSpendenBetrag(state.monatVon || null);
   const aufwandExceeded = enforceMaxAufwand && aufwand > maxAufwand;
-  const spende = parseFloat(state.aufwandsspende) || 0;
-  const endbetrag = aufwand - spende;
-  const auszahlbetrag = Math.max(0, endbetrag);
-  const spendeGekuerzt = spende > aufwand;
   const inputCls = "w-full bg-transparent border-b border-gray-300 px-1 py-1 text-xs focus:outline-none focus:border-blue-400";
 
   const colsBefore = 1 + (showStunden ? 4 : 0) + (showKm ? 1 : 0);
@@ -1229,7 +1231,7 @@ export default function Aufwandsformular({ config }: { config: AufwandsformularC
     const dateValue = s.overrideDate !== null ? s.overrideDate : [c, today].filter(x => x !== "_______________" && x !== "").join(", ");
     const docs: { doc: React.ReactElement; filename: string }[] = [];
     const sAufwand = s.rows.reduce((sum, r) => sum + calcRow(r), 0);
-    const sSpende = Math.min(parseFloat(s.aufwandsspende) || 0, sAufwand);
+    const sSpende = berechneAuszahlung(sAufwand, parseFloat(s.aufwandsspende) || 0).spende;
     docs.push({
       doc: <Document><AufwandsformularDoc state={s} config={{ title, showKm, showStunden, showSteuererklärung, showKategorie }} dateValue={dateValue} /></Document>,
       filename: buildPdfFilename(title, s.vorname, s.nachname),
@@ -1615,9 +1617,9 @@ export default function Aufwandsformular({ config }: { config: AufwandsformularC
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 mb-3">
         <div className="bg-[#b11217] text-white px-4 py-2 text-sm font-bold tracking-wide uppercase rounded-t-xl">Auszahlbetrag &amp; Zahlung</div>
         <div className="p-4 text-sm space-y-2">
-        {auszahlbetrag === 0 && spende > 0 ? (
+        {vollSpende ? (
           <p className="text-green-700 text-sm font-medium">
-            Vielen Dank für Ihre Spende in Höhe von {spende.toFixed(2)} € an den Verein!
+            Vielen Dank für Ihre Spende in Höhe von {spendeEffektiv.toFixed(2)} € an den Verein!
           </p>
         ) : (
           <>
