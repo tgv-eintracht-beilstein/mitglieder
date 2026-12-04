@@ -1,6 +1,7 @@
 import React from "react";
 import { Document, Page, View, Text, s, PdfHeader, PdfFooter, Field, Sig, ApprovalSig, InfoGrid, Checkbox } from "@/lib/pdf";
 import { formatIban } from "@/lib/iban";
+import { berechneAuszahlung } from "@/lib/auszahlung";
 import { StyleSheet } from "@react-pdf/renderer";
 
 const KM_RATE = 0.3;
@@ -63,9 +64,8 @@ export function AufwandsformularDoc({ state, config, dateValue }: {
 }) {
   const showKm = config.showKm !== false;
   const showStunden = config.showStunden !== false;
-  const aufwand = state.rows.reduce((sum, r) => sum + calcRow(r), 0);
-  const spende = Math.min(parseFloat(state.aufwandsspende) || 0, aufwand);
-  const auszahlbetrag = Math.max(0, aufwand - spende);
+  const aufwandRoh = state.rows.reduce((sum, r) => sum + calcRow(r), 0);
+  const { aufwand, spende, auszahlbetrag, vollSpende } = berechneAuszahlung(aufwandRoh, parseFloat(state.aufwandsspende) || 0);
 
   // Build column widths
   const cols: { label: string; width: string; align?: string }[] = [{ label: "Datum", width: "14%" }];
@@ -160,7 +160,7 @@ export function AufwandsformularDoc({ state, config, dateValue }: {
       {/* Payment */}
       <View style={{ marginBottom: 10 }}>
         <Text style={s.h2}>Auszahlbetrag & Zahlung</Text>
-        {auszahlbetrag === 0 && spende > 0 ? (
+        {vollSpende ? (
           <Text style={[s.p, { color: "#16a34a", fontWeight: 600 }]}>
             Vielen Dank für Ihre Spende in Höhe von {spende.toFixed(2)} € an den Verein!
           </Text>
