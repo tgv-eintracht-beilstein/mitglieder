@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MobileNav, { LeftNav, RightNav } from "@/app/_components/sidebar";
 import { useDebug } from "@/lib/use-debug";
+import WebMcpProvider from "@/app/_components/webmcp-provider";
 import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -47,6 +48,7 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
         </header>
 
       <main className={isNachrichten ? "h-[calc(100vh-64px)] mt-16 overflow-hidden" : "max-w-screen-xl mx-auto py-8 px-4 md:px-8 min-h-[calc(100vh-64px)] pt-24"}>
+        <WebMcpProvider />
         {children}
       </main>
 
