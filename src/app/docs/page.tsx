@@ -12,7 +12,7 @@ const DownloadIcon = () => (
   </svg>
 );
 
-function DocRow({ slug, title, preface, downloadHref }: { slug?: string; title: string; preface?: string; downloadHref: string }) {
+function DocRow({ slug, title, preface, downloadHref, wordHref }: { slug?: string; title: string; preface?: string; downloadHref: string; wordHref?: string }) {
   return (
     <div className="rounded-lg border border-gray-100 px-4 py-3 hover:border-[#b11217] hover:shadow-sm transition-all group flex items-center justify-between gap-4">
       {slug ? (
@@ -26,15 +26,28 @@ function DocRow({ slug, title, preface, downloadHref }: { slug?: string; title: 
           {preface && <div className="text-xs text-gray-500 mt-0.5 line-clamp-2">{preface}</div>}
         </div>
       )}
-      <a
-        href={downloadHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Herunterladen"
-        className="shrink-0 p-1.5 text-gray-500 hover:text-[#b11217] transition-colors"
-      >
-        <DownloadIcon />
-      </a>
+      <div className="shrink-0 flex items-center gap-1">
+        <a
+          href={downloadHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Herunterladen"
+          className="p-1.5 text-gray-500 hover:text-[#b11217] transition-colors"
+        >
+          <DownloadIcon />
+        </a>
+        {wordHref && (
+          <a
+            href={wordHref}
+            rel="noopener noreferrer"
+            title="Als Word-Datei (.docx) herunterladen"
+            className="inline-flex items-center gap-1 rounded px-1.5 py-1 text-xs font-semibold text-gray-500 hover:text-[#b11217] transition-colors"
+          >
+            <DownloadIcon />
+            Word
+          </a>
+        )}
+      </div>
     </div>
   );
 }
@@ -71,13 +84,13 @@ export default function DocsIndex() {
 
       {satzung && (
         <Section title="Satzung">
-          <DocRow slug={satzung.slug} title={satzung.title} preface={satzung.preface} downloadHref={`${PDF_BASE}/${satzung.slug}.pdf`} />
+          <DocRow slug={satzung.slug} title={satzung.title} preface={satzung.preface} downloadHref={`${PDF_BASE}/${satzung.slug}.pdf`} wordHref={`${PDF_BASE}/${satzung.slug}.docx`} />
         </Section>
       )}
 
       <Section title="Ordnungen">
         {ordnungen.map(({ slug, title, preface }) => (
-          <DocRow key={slug} slug={slug} title={title} preface={preface} downloadHref={`${PDF_BASE}/${slug}.pdf`} />
+          <DocRow key={slug} slug={slug} title={title} preface={preface} downloadHref={`${PDF_BASE}/${slug}.pdf`} wordHref={`${PDF_BASE}/${slug}.docx`} />
         ))}
       </Section>
 
