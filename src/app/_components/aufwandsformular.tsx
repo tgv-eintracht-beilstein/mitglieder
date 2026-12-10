@@ -13,6 +13,7 @@ import AddressBookModal, { useAddressSelection } from "./address-book-picker";
 import { getSelectedAddresses } from "@/lib/addressBook";
 import { formatIban } from "@/lib/iban";
 import { berechneAuszahlung } from "@/lib/auszahlung";
+import { calcStunden, summeStunden, formatStunden } from "@/lib/stunden";
 const KM_RATE = 0.3;
 const BESCHREIBUNGEN_KEY = "tgv_beschreibungen_v1";
 
@@ -618,13 +619,6 @@ function currentMonth(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
 
-function calcStunden(von: string, bis: string): number {
-  if (!von || !bis) return 0;
-  const [vh, vm] = von.split(":").map(Number);
-  const [bh, bm] = bis.split(":").map(Number);
-  const diff = (bh * 60 + bm) - (vh * 60 + vm);
-  return diff > 0 ? Math.round(diff / 15) * 0.25 : 0;
-}
 
 function calcRow(row: Row): number {
   const stunden = calcStunden(row.von, row.bis);
@@ -1190,6 +1184,7 @@ export default function Aufwandsformular({ config }: { config: AufwandsformularC
   const aufwandExceeded = enforceMaxAufwand && aufwand > maxAufwand;
   const inputCls = "w-full bg-transparent border-b border-gray-300 px-1 py-1 text-xs focus:outline-none focus:border-blue-400";
 
+  const stundenGesamt = summeStunden(state.rows);
   const colsBefore = 1 + (showStunden ? 4 : 0) + (showKm ? 1 : 0);
   const multiSelected = selectedIds.length > 1;
   const allChecks: { label: string; valid: boolean }[] = [
@@ -1446,6 +1441,14 @@ export default function Aufwandsformular({ config }: { config: AufwandsformularC
               </tr>
             </tbody>
             <tfoot>
+              {showStunden && (
+                <tr className="border-t-2 border-gray-300 bg-gray-50" data-testid="summe-stunden">
+                  <td colSpan={3} className="px-3 py-2 font-bold">Summe Stunden</td>
+                  <td className="border-r border-gray-200 px-2 py-2 text-center font-bold tabular-nums whitespace-nowrap">{formatStunden(stundenGesamt)} Std.</td>
+                  <td colSpan={2} className="border-r border-gray-200" />
+                  <td colSpan={2} className="print:hidden" />
+                </tr>
+              )}
               <tr className="border-t-2 border-gray-300 bg-gray-50">
                 <td colSpan={colsBefore} className="px-3 py-2 font-bold">Aufwandsentschädigung</td>
                 <td className={`px-2 py-2 text-right font-bold tabular-nums border-l border-gray-200 whitespace-nowrap ${aufwandExceeded ? "text-[#b11217]" : ""}`}>{aufwand.toFixed(2)} €</td>
@@ -1503,6 +1506,12 @@ export default function Aufwandsformular({ config }: { config: AufwandsformularC
 
         {/* Mobile totals */}
         <div className="md:hidden print:hidden border-t border-gray-200 px-4 py-3 space-y-1 text-sm">
+          {showStunden && (
+            <div className="flex justify-between text-gray-600" data-testid="summe-stunden-mobil">
+              <span>Summe Stunden</span>
+              <span className="tabular-nums font-medium">{formatStunden(stundenGesamt)} Std.</span>
+            </div>
+          )}
           <div className="flex justify-between text-gray-600">
             <span>Aufwandsentschädigung</span>
             <span className={`tabular-nums font-medium ${aufwandExceeded ? "text-[#b11217]" : ""}`}>{aufwand.toFixed(2)} €</span>

@@ -2,17 +2,11 @@ import React from "react";
 import { Document, Page, View, Text, s, PdfHeader, PdfFooter, Field, Sig, ApprovalSig, InfoGrid, Checkbox } from "@/lib/pdf";
 import { formatIban } from "@/lib/iban";
 import { berechneAuszahlung } from "@/lib/auszahlung";
+import { calcStunden, summeStunden, formatStunden } from "@/lib/stunden";
 import { StyleSheet } from "@react-pdf/renderer";
 
 const KM_RATE = 0.3;
 
-function calcStunden(von: string, bis: string): number {
-  if (!von || !bis) return 0;
-  const [vh, vm] = von.split(":").map(Number);
-  const [bh, bm] = bis.split(":").map(Number);
-  const diff = (bh * 60 + bm) - (vh * 60 + vm);
-  return diff > 0 ? Math.round(diff / 15) * 0.25 : 0;
-}
 
 interface Row {
   id: number; datum: string; von: string; bis: string;
@@ -124,6 +118,13 @@ export function AufwandsformularDoc({ state, config, dateValue }: {
           );
         })}
         {/* Totals */}
+        {showStunden && (
+          <View style={t.footRow}>
+            <Text style={[t.td, { width: "30%", fontWeight: 700, textAlign: "left" }]}>Summe Stunden</Text>
+            <Text style={[t.td, { width: "8%", fontWeight: 700 }]}>{formatStunden(summeStunden(state.rows))}</Text>
+            <Text style={[t.td, { flex: 1, borderRightWidth: 0 }]} />
+          </View>
+        )}
         <View style={t.footRow}>
           <Text style={[t.td, { flex: 1, fontWeight: 700, textAlign: "left" }]}>Aufwandsentschädigung</Text>
           <Text style={[t.td, { width: "12%", textAlign: "right", fontWeight: 700, borderRightWidth: 0 }]}>{aufwand.toFixed(2)} €</Text>

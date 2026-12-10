@@ -99,3 +99,30 @@ describe.each(faelle)("PDF $name", ({ config, rows, voll, teil }) => {
     expect(t).toContain(BANK);
   });
 });
+
+// ── Summe Stunden (Übungsleiterpauschale) ──
+describe("PDF Summe Stunden", () => {
+  // 1,25 + 0,5 + 2,75 = 4,5 Stunden; 1,25·20 + 0,5·20 + 2,75·15 = 76,25 €
+  const viertel = [
+    { id: 1, datum: "2026-10-05", von: "18:00", bis: "19:15", satz: "20", km: "", beschreibung: "Training A" },
+    { id: 2, datum: "2026-10-06", von: "10:00", bis: "10:30", satz: "20", km: "", beschreibung: "Training B" },
+    { id: 3, datum: "2026-10-07", von: "16:00", bis: "18:45", satz: "15", km: "", beschreibung: "Training C" },
+  ];
+
+  it("Übungsleiterpauschale: Summenzeile mit Gesamtstunden im deutschen Format", async () => {
+    const t = await pdfText(basis({ rows: viertel }), uebung);
+    expect(t).toMatch(/Summe Stunden 4,50/);
+    expect(t).toContain("Aufwandsentschädigung");
+    expect(t).toContain("76.25 €");
+  });
+
+  it("Übungsleiterpauschale: ohne Zeilen steht 0,00", async () => {
+    const t = await pdfText(basis({ rows: [] }), uebung);
+    expect(t).toMatch(/Summe Stunden 0,00/);
+  });
+
+  it("Reisekostenabrechnung: keine Summenzeile für Stunden", async () => {
+    const t = await pdfText(basis({ rows: kmZeilen }), reise);
+    expect(t).not.toContain("Summe Stunden");
+  });
+});
