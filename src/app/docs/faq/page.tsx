@@ -17,8 +17,8 @@ const faqs = [
   { q: "Brauche ich für jedes Familienmitglied eine eigene Datenschutzerklärung?", a: "Ja. Jede Person muss eine eigene Datenschutzerklärung unterschreiben. Im Online-Formular wird diese automatisch für jede hinzugefügte Person erstellt." },
   { q: "Kann ich meine Abteilung wechseln?", a: "Ja. Wenden Sie sich an die Geschäftsstelle oder den jeweiligen Abteilungsleiter. Ein Wechsel ist jederzeit möglich, der Beitrag wird entsprechend angepasst." },
   { q: "Was passiert bei einer Rücklastschrift?", a: "Die Kosten für Rücklastschriften gehen zu Ihren Lasten. Bei Rechnungsstellung wird zusätzlich ein Aufwandszuschlag von 5,00 € erhoben." },
-  { q: "Kann ich die digitale Unterschrift nachträglich ändern?", a: "Ja. Klicken Sie im Formular auf die bestehende Unterschrift, um sie zu bearbeiten oder neu zu zeichnen. Die Unterschrift wird lokal in Ihrem Browser gespeichert." },
-  { q: "Werden meine Daten im Browser gespeichert?", a: "Ja. Alle Formulardaten werden ausschließlich lokal in Ihrem Browser gespeichert. Es werden keine Daten an Server übertragen, bis Sie das PDF herunterladen und einreichen." },
+  { q: "Kann ich die digitale Unterschrift nachträglich ändern?", a: "Ja. Klicken Sie im Formular auf die bestehende Unterschrift, um sie zu bearbeiten oder neu zu zeichnen. Ohne Anmeldung wird die Unterschrift nur in Ihrem Browser gespeichert. Nach einer Anmeldung wird sie mit dem Formular auch an unsere Schnittstelle gesendet." },
+  { q: "Werden meine Daten im Browser gespeichert?", a: "Ja. Ohne Anmeldung werden Ihre Formulardaten nur in Ihrem Browser gespeichert. Nach einer Anmeldung werden sie automatisch auch an unsere Schnittstelle gesendet." },
 ];
 
 export default function FaqPage() {

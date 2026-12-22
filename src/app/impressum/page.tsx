@@ -186,25 +186,30 @@ export default function ImpressumPage() {
             <h3 className="text-lg font-semibold text-gray-900 mb-2">1. Datenschutz auf einen Blick</h3>
             <div className="text-gray-700 text-sm space-y-2">
               <p>
-                Diese Anwendung respektiert Ihre Privatsphäre. Alle von Ihnen eingegebenen Daten werden <strong>ausschließlich lokal in Ihrem Browser gespeichert</strong>
-                und <strong>niemals an externe Server übertragen</strong>. Es findet keine Erfassung, Speicherung oder Verarbeitung personenbezogener Daten auf Servern des Vereins
-                oder Dritter statt.
+                Ohne Anmeldung bleiben Ihre Formulareingaben in Ihrem Browser. Beim Aufruf der Seiten speichert unser Hosting-Anbieter GitHub
+                Ihre IP-Adresse zu Sicherheitszwecken.
+              </p>
+              <p>
+                Fragen beantwortet unser Datenschutzbeauftragter unter <a href="mailto:datenschutz@tgveintrachtbeilstein.de" className="text-[#b11217] hover:underline">datenschutz@tgveintrachtbeilstein.de</a>.
               </p>
             </div>
           </section>
 
           <section>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">2. Keine Datenübertragung an Server</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">2. Anmeldung im Vorführbetrieb</h3>
             <div className="text-gray-700 text-sm space-y-2">
               <p>
-                Diese Anwendung ist eine reine Client-seitige Webanwendung (Static Export). Das bedeutet:
+                Die Anmeldung befindet sich im Vorführbetrieb und ist noch nicht für Mitglieder freigegeben. Bitte legen Sie dort kein Konto an,
+                melden Sie sich nicht an und geben Sie keine echten Daten ein.
               </p>
-              <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>Alle Formulardaten werden nur in Ihrem Browser gespeichert</li>
-                <li>Keine Übertragung Ihrer Daten an Server des Vereins oder Dritte</li>
-                <li>Keine zentrale Datenspeicherung</li>
-                <li>Keine Datenverarbeitung auf externen Systemen</li>
-              </ul>
+              <p>
+                Beim Klick auf „Anmelden“ werden Verbindungsdaten an unsere Schnittstelle und an Amazon Cognito (Amazon Web Services) übertragen.
+                Nach einer Anmeldung werden Formulareingaben, auch Bankdaten und Unterschrift, automatisch an diese Schnittstelle gesendet,
+                auch solche, die Sie vor der Anmeldung eingegeben haben, sobald Sie das Formular öffnen.
+              </p>
+              <p>
+                Die vollständigen Angaben zum angemeldeten Bereich ergänzen wir vor dessen Start.
+              </p>
             </div>
           </section>
 
@@ -261,24 +266,25 @@ export default function ImpressumPage() {
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-3">
                 <p className="text-xs text-blue-900">
-                  <strong>ℹ️ Hinweis:</strong> Diese Daten verbleiben ausschließlich auf Ihrem Gerät und werden nicht an Server übertragen.
-                  Sie können alle Daten jederzeit über die „Zurücksetzen"-Funktion in den Formularen oder durch Löschen Ihrer Browser-Daten entfernen.
+                  <strong>ℹ️ Hinweis:</strong> Ohne Anmeldung bleiben diese Daten in Ihrem Browser. Gespeichert werden außerdem Eingaben im Mitgliedsantrag,
+                  im Ehrenkodex, in der Selbstverpflichtungserklärung und im Adressbuch sowie technische Einträge, nach einer Anmeldung auch Anmeldedaten
+                  und Inhalte der Startseite. Vollständig entfernen Sie die Daten im Browser, indem Sie dort die Websitedaten dieser Seite löschen.
                 </p>
               </div>
             </div>
           </section>
 
           <section>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">4. Keine Cookies, kein Tracking</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">4. Cookies und Tracking</h3>
             <div className="text-gray-700 text-sm space-y-2">
-              <p>
-                Diese Anwendung verwendet:
-              </p>
               <ul className="list-disc list-inside space-y-1 ml-4">
-                <li><strong>Keine Cookies</strong> – Es werden keine Cookies gesetzt</li>
-                <li><strong>Keine Analyse-Tools</strong> – Kein Google Analytics, Matomo oder ähnliche Dienste</li>
-                <li><strong>Keine externen Dienste</strong> – Keine Einbindung von Social Media Plugins, Werbung oder Tracking-Pixeln</li>
-                <li><strong>Keine Webserver-Logs mit personenbezogenen Daten</strong> – Da statisch gehostet</li>
+                <li><strong>Portal:</strong> Die Seiten unter mitglieder.tgveintrachtbeilstein.de setzen keine Cookies.</li>
+                <li><strong>Anmeldeseite:</strong> Die Anmeldeseite unter benutzer.tgveintrachtbeilstein.de stellt Amazon Cognito bereit. Beim Öffnen setzt
+                  sie Cookies für Sicherheit, Sprache und Sitzung. Diese enden mit der Browsersitzung oder spätestens nach einer Stunde. Außerdem speichert
+                  sie eine zufällige Gerätekennung ohne Ablaufdatum in Ihrem Browser und lädt Dateien über Amazon CloudFront. Cookies und Gerätekennung
+                  entfernen Sie, indem Sie die Websitedaten von benutzer.tgveintrachtbeilstein.de löschen.</li>
+                <li><strong>Keine Analyse-Tools im Portal:</strong> Wir verwenden dort kein Google Analytics, Matomo oder ähnliche Dienste.</li>
+                <li>Wir binden im Portal keine Social-Media-Plugins, Werbung oder Tracking-Pixel ein.</li>
               </ul>
             </div>
           </section>
@@ -286,16 +292,16 @@ export default function ImpressumPage() {
           <section>
             <h3 className="text-lg font-semibold text-gray-900 mb-2">5. Ihre Rechte</h3>
             <div className="text-gray-700 text-sm space-y-2">
-              <p>Da alle Daten ausschließlich lokal in Ihrem Browser gespeichert werden, haben Sie jederzeit volle Kontrolle:</p>
+              <p>Daten, die nur in Ihrem Browser gespeichert sind, verwalten Sie selbst:</p>
               <ul className="list-disc list-inside space-y-1 ml-4">
-                <li><strong>Löschung:</strong> Nutzen Sie die „Zurücksetzen"-Funktion in den Formularen oder löschen Sie die Browser-Daten</li>
-                <li><strong>Auskunft:</strong> Öffnen Sie die Browser-Entwicklertools (F12) → Application/Speicher → Local Storage, um alle gespeicherten Daten einzusehen</li>
-                <li><strong>Berichtigung:</strong> Ändern Sie Ihre Daten direkt in den Formularen</li>
-                <li><strong>Übertragbarkeit:</strong> Exportieren Sie Ihre Formulare als PDF-Dateien</li>
+                <li><strong>Löschung:</strong> Löschen Sie die Websitedaten dieser Seite in Ihrem Browser.</li>
+                <li><strong>Auskunft:</strong> Öffnen Sie die Browser-Entwicklertools (F12) → Application/Speicher → Local Storage, um alle dort gespeicherten Daten einzusehen.</li>
+                <li><strong>Berichtigung:</strong> Ändern Sie Ihre Daten direkt in den Formularen.</li>
+                <li><strong>Übertragbarkeit:</strong> Exportieren Sie Ihre Formulare als PDF-Dateien.</li>
               </ul>
               <p className="mt-3">
-                Da keine Datenverarbeitung auf unseren Servern stattfindet, ist eine Auskunftserteilung durch den Verein nicht erforderlich.
-                Sie haben die vollständige Kontrolle über Ihre Daten in Ihrem Browser.
+                Für Daten, die der Verein verarbeitet, können Sie sich wegen Auskunft, Berichtigung, Löschung und Ihrer weiteren Rechte
+                an <a href="mailto:datenschutz@tgveintrachtbeilstein.de" className="text-[#b11217] hover:underline">datenschutz@tgveintrachtbeilstein.de</a> wenden.
               </p>
             </div>
           </section>
@@ -328,7 +334,7 @@ export default function ImpressumPage() {
 
           <section className="pt-4 border-t border-gray-200">
             <p className="text-xs text-gray-500">
-              Stand: März 2026
+              Stand: 22. Dezember 2026
             </p>
           </section>
         </div>
@@ -339,15 +345,16 @@ export default function ImpressumPage() {
 
           <section>
             <p className="text-gray-700 text-sm mb-4">
-              Da alle Ihre Formulardaten nur lokal in Ihrem Browser gespeichert sind, können Sie diese hier exportieren
-              und auf einem anderen Gerät oder nach dem Löschen der Browser-Daten wieder importieren.
+              Die in Ihrem Browser gespeicherten Daten können Sie hier exportieren und auf einem anderen Gerät oder nach dem Löschen
+              der Browser-Daten wieder importieren.
             </p>
 
             <div className="space-y-4">
               <div className="bg-gray-50 rounded-lg p-4">
                 <h3 className="text-sm font-semibold text-gray-900 mb-2">Daten exportieren</h3>
                 <p className="text-xs text-gray-600 mb-3">
-                  Lädt eine JSON-Datei mit allen Ihren gespeicherten Formulardaten herunter.
+                  Lädt eine JSON-Datei mit allen Daten herunter, die diese Seite dauerhaft in Ihrem Browser gespeichert hat. Nach einer
+                  Anmeldung enthält die Datei auch Anmeldedaten. Geben Sie sie nicht weiter.
                 </p>
                 <button
                   onClick={handleExport}
